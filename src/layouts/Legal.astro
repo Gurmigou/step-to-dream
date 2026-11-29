@@ -1,0 +1,113 @@
+---
+import Base from "./Base.astro";
+import { site } from "../config/site";
+
+interface Props {
+  title: string;
+  updated: string;
+}
+
+const { title, updated } = Astro.props;
+---
+
+<Base title={`${title} — ${site.author}`}>
+  <header class="legal-head">
+    <div class="wrap row">
+      <a class="back" href="/">← На головну</a>
+      <a class="handle" href={site.links.telegram} target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </header>
+  <main class="sec">
+    <article class="wrap legal">
+      <h1 class="u">{title}</h1>
+      <p class="t updated">Редакція від {updated}</p>
+      <slot />
+    </article>
+  </main>
+  <footer class="legal-foot bg-green">
+    <div class="wrap row">
+      <a href="/oferta">Оферта</a>
+      <a href="/privacy">Політика конфіденційності</a>
+      <span>© {site.year} {site.author}</span>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .legal-head {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .back,
+  .handle {
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  .legal {
+    max-width: calc(760px + 2 * var(--gutter));
+  }
+
+  .legal h1 {
+    color: var(--green);
+    font-size: clamp(26px, 6vw, 40px);
+    line-height: 1.1;
+  }
+
+  .updated {
+    color: var(--muted);
+    margin: 10px 0 32px;
+  }
+
+  .legal :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--green);
+    margin: 32px 0 12px;
+  }
+
+  .legal :global(p),
+  .legal :global(li) {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .legal :global(p) {
+    margin: 0 0 12px;
+  }
+
+  .legal :global(ul) {
+    padding-left: 20px;
+    margin: 0 0 12px;
+  }
+
+  .legal :global(.todo) {
+    background: #f6e7c8;
+    color: #7a5420;
+    border-radius: 4px;
+    padding: 0 4px;
+  }
+
+  .legal-foot {
+    padding: 28px 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+
+  .legal-foot a,
+  .legal-foot span {
+    color: var(--cream);
+  }
+</style>

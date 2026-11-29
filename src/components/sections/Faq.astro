@@ -11,7 +11,7 @@ import { faq } from "../../data/content";
           <details class="item" open={index === 0}>
             <summary>
               <span class="t question">{item.question}</span>
-              <span class="toggle-icon" aria-hidden="true">+</span>
+              <span class="toggle-icon" aria-hidden="true" />
             </summary>
             <p class:list={["t", "answer", { todo: item.answer.startsWith("[") }]}>{item.answer}</p>
           </details>

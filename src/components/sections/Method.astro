@@ -2,7 +2,7 @@
 import { methodPillars } from "../../data/content";
 ---
 
-<section class="sec">
+<section class="sec slide-in">
   <div class="wrap layout">
     <div class="intro">
       <h2 class="u fs heading" style="--fs:34px">На чому</h2>
@@ -14,7 +14,7 @@ import { methodPillars } from "../../data/content";
     </div>
 
     <ul class="pillars">
-      {methodPillars.map((pillar) => <li class:list={["t", `bg-${pillar.tone}`]}>✦&nbsp;&nbsp;{pillar.text}</li>)}
+      {methodPillars.map((pillar, index) => <li class:list={["t", `bg-${pillar.tone}`]} data-reveal={index % 2 ? "right" : "left"}>✦&nbsp;&nbsp;{pillar.text}</li>)}
     </ul>
 
     <p class="i closing">
@@ -24,6 +24,11 @@ import { methodPillars } from "../../data/content";
 </section>
 
 <style>
+  /* Cards slide in from the sides; keep them from widening the page meanwhile. */
+  .slide-in {
+    overflow-x: clip;
+  }
+
   .layout {
     display: flex;
     flex-direction: column;

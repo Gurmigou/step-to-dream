@@ -19,19 +19,19 @@ const pad = (index: number) => String(index).padStart(2, "0");
     <div class="cards grid">
       {
         recogniseBefore.map((item, index) => (
-          <div class:list={["card", `bg-${item.tone}`]}>
+          <div class:list={["card", `bg-${item.tone}`]} data-reveal="up">
             <span class="num">{pad(index + 1)}</span>
             <p class="t item">{item.text}</p>
           </div>
         ))
       }
-      <div class="photo">
+      <div class="photo" data-reveal="up">
         <Image src={deskPhoto} alt="Кристина за столом біля вікна" widths={[400, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
         <span class="i tag">знайомо?</span>
       </div>
       {
         recogniseAfter.map((item, index) => (
-          <div class:list={["card", `bg-${item.tone}`]}>
+          <div class:list={["card", `bg-${item.tone}`]} data-reveal="up">
             <span class="num">{pad(recogniseBefore.length + index + 1)}</span>
             <p class="t item">{item.text}</p>
           </div>

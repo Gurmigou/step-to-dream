@@ -28,9 +28,10 @@ const { program, singleSession, openSpots } = site.pricing;
         </ul>
         <div class="price-row">
           <s class="t old">{program.oldPrice}</s>
-          <span class="price-big">{program.price}</span>
+          <span class="price-big">{program.price}<span class="star">*</span></span>
         </div>
         <Button href={site.links.apply} label="Хочу на супровід" variant="gold" />
+        <p class="i rate-note">* оплата в гривнях за курсом НБУ на день оплати</p>
       </article>
 
       <article class="plan bg-white">
@@ -39,7 +40,7 @@ const { program, singleSession, openSpots } = site.pricing;
         <p class="t meta">1 сесія · 60 хв · онлайн</p>
         <div class="plan-foot">
           <span class="price">{singleSession.price}</span>
-          <a class="link-btn outline" href={site.links.singleSession}>Записатись</a>
+          <a class="link-btn outline" href={site.links.singleSession} target="_blank" rel="noopener">Записатись</a>
         </div>
       </article>
 
@@ -51,12 +52,10 @@ const { program, singleSession, openSpots } = site.pricing;
         </p>
         <p class="t meta">30 хв · онлайн · Zoom</p>
         <div class="plan-foot">
-          <span class="price small">Безкоштовно</span>
-          <a class="link-btn solid" href={site.links.consult}>Записатись</a>
+          <a class="link-btn solid" href={site.links.consult} target="_blank" rel="noopener">Записатись</a>
         </div>
       </article>
     </div>
-
     <p class="t spots">
       Я беру обмежену кількість клієнток на місяць, щоб працювати глибоко. Зараз відкрито {openSpots} місць.
     </p>
@@ -153,6 +152,21 @@ const { program, singleSession, openSpots } = site.pricing;
     font-size: 48px;
   }
 
+  .star {
+    font-size: 0.55em;
+    vertical-align: super;
+    margin-left: 2px;
+    color: var(--gold);
+  }
+
+  .rate-note {
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--sand);
+    margin: -4px 0 0;
+  }
+
   .main :global(.btn) {
     max-width: none;
   }
@@ -180,10 +194,6 @@ const { program, singleSession, openSpots } = site.pricing;
     font-weight: 800;
     font-size: 36px;
     color: var(--green);
-  }
-
-  .price.small {
-    font-size: 24px;
   }
 
   .link-btn {

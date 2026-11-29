@@ -2,7 +2,7 @@
 import { howItWorks } from "../../data/content";
 ---
 
-<section class="sec">
+<section class="sec slide-in">
   <div class="wrap stack">
     <h2 class="u fs heading" style="--fs:32px">Як проходить</h2>
     <div class="i fs sub" style="--fs:36px">наша робота</div>
@@ -10,7 +10,7 @@ import { howItWorks } from "../../data/content";
     <div class="cards" style="--cols:4">
       {
         howItWorks.map((item, index) => (
-          <div class:list={["card", `bg-${item.tone}`]}>
+          <div class:list={["card", `bg-${item.tone}`]} data-reveal={index % 2 ? "right" : "left"}>
             <div class="card-head">
               <span class="num">{String(index + 1).padStart(2, "0")}</span>
               {item.tag && <span class:list={["pill", "tag", `bg-${item.tag.tone}`]}>{item.tag.label}</span>}
@@ -25,6 +25,10 @@ import { howItWorks } from "../../data/content";
 </section>
 
 <style>
+  .slide-in {
+    overflow-x: clip;
+  }
+
   .stack {
     gap: 14px;
   }

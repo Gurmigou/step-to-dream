@@ -22,7 +22,7 @@ import { forWhom } from "../../data/content";
     <div class="cards">
       {
         forWhom.map((item, index) => (
-          <div class:list={["card", `bg-${item.tone}`]}>
+          <div class:list={["card", `bg-${item.tone}`]} data-reveal="open">
             <div class="card-head">
               <span class="num">{String(index + 1).padStart(2, "0")}</span>
               <span aria-hidden="true">→</span>

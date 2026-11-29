@@ -7,13 +7,15 @@ import { aboutCredentials } from "../../data/content";
 <section id="about" class="sec">
   <div class="wrap layout">
     <span class="pill label">Про авторку</span>
-    <Image
-      class="arch photo"
-      src={aboutPhoto}
-      alt="Кристина Кириленко за роботою"
-      widths={[320, 640, 900]}
-      sizes="(min-width: 1100px) 440px, 300px"
-    />
+    <div class="framed photo-wrap">
+      <Image
+        class="arch photo"
+        src={aboutPhoto}
+        alt="Кристина Кириленко за роботою"
+        widths={[320, 640, 900]}
+        sizes="(min-width: 1100px) 440px, 300px"
+      />
+    </div>
     <div class="body">
       <div class="name">
         <h2 class="u fs" style="--fs:40px">Кристина</h2>
@@ -49,10 +51,13 @@ import { aboutCredentials } from "../../data/content";
     color: var(--green);
   }
 
+  .photo-wrap {
+    margin: 8px 0 14px;
+  }
+
   .layout :global(.photo) {
     width: 300px;
     height: 380px;
-    margin-top: 8px;
     object-position: 50% 18%;
   }
 
@@ -111,11 +116,14 @@ import { aboutCredentials } from "../../data/content";
       justify-self: start;
     }
 
-    .layout :global(.photo) {
+    .photo-wrap {
       grid-area: photo;
+      margin: 0;
+    }
+
+    .layout :global(.photo) {
       width: 440px;
       height: 560px;
-      margin-top: 0;
     }
 
     .body {

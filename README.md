@@ -21,8 +21,17 @@ npm run preview
 | Colors, fonts, shared primitives (`.pill`, `.num`, `.card`, `.hscroll`) | `src/styles/global.css` |
 | Photos and certificates (auto-optimized to WebP) | `src/assets/` |
 
-## Placeholders to fill in
+## Deploy
 
-- `site.links.*` in `src/config/site.ts` currently point to page anchors. Replace them with real Telegram, booking (Calendly or similar), diagnostic PDF, offer, and privacy URLs.
-- Session details ("Що відбувається на сесії"): `sessions[].details` in `src/data/content.ts` is marked `[уточнити: …]`.
-- FAQ "Як оплатити? Чи можна частинами?": the answer is marked `[уточнити: …]`.
+The site is fully static: `npm run build` writes everything to `dist/` (pages, images, `og.jpg`, the diagnostic PDF).
+Any static host works: Netlify, Cloudflare Pages, Vercel or GitHub Pages. Use build command `npm run build`,
+output folder `dist`, Node 22 or newer.
+
+Once the domain is known, set it in `astro.config.mjs` so Telegram, Instagram and Facebook link previews get an
+absolute `og:image` URL:
+
+```js
+export default defineConfig({ site: "https://your-domain.com" });
+```
+
+`npm run og` regenerates the link-preview image `public/og.jpg`.

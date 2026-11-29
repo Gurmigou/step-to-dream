@@ -4,12 +4,14 @@ interface Props {
   label: string;
   variant?: "green" | "gold" | "cream";
   class?: string;
+  // Downloads the link (e.g. a PDF) under this file name instead of opening it.
+  download?: string;
 }
 
-const { href, label, variant = "green", class: className } = Astro.props;
+const { href, label, variant = "green", class: className, download } = Astro.props;
 ---
 
-<a class:list={["btn", `btn-${variant}`, className]} href={href}>
+<a class:list={["btn", `btn-${variant}`, className]} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} download={download}>
   <span>{label}</span>
   <span class="arr" aria-hidden="true">
     <svg width="20" height="20" viewBox="0 0 20 20">
